@@ -1,0 +1,15 @@
+[Unit]
+Description=FlowCRM Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/flowcrm
+Environment=FLASK_ENV=production
+ExecStart=/opt/flowcrm/venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
